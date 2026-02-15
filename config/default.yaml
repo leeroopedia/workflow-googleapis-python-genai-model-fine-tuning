@@ -1,0 +1,52 @@
+# Default configuration for Gemini model fine-tuning workflow
+#
+# Copy this file and modify for your experiment:
+#   cp config/default.yaml config/my_experiment.yaml
+
+# ── Client ────────────────────────────────────────────────────────
+# Authentication can also be set via environment variables:
+#   GOOGLE_GENAI_USE_VERTEXAI=true
+#   GOOGLE_CLOUD_PROJECT=your-project-id
+#   GOOGLE_CLOUD_LOCATION=us-central1
+client:
+  vertexai: true
+  project: null        # Override: your GCP project ID
+  location: us-central1
+
+# ── Base Model ────────────────────────────────────────────────────
+# Supported models for fine-tuning (check Google docs for latest):
+#   - gemini-1.5-flash-002
+#   - gemini-1.5-pro-002
+#   - gemini-2.0-flash-001
+#   - gemini-2.5-flash
+base_model: gemini-2.0-flash-001
+
+# ── Dataset ───────────────────────────────────────────────────────
+dataset:
+  # One of: gcs_uri, vertex_dataset_resource, or examples_file
+  gcs_uri: null                    # e.g., gs://my-bucket/training_data.jsonl
+  vertex_dataset_resource: null    # e.g., projects/.../datasets/123
+  examples_file: null              # Local JSONL file (Gemini API only)
+
+  # Optional validation dataset
+  validation_gcs_uri: null         # e.g., gs://my-bucket/validation_data.jsonl
+
+# ── Tuning Hyperparameters ────────────────────────────────────────
+tuning:
+  tuned_model_display_name: null   # Display name for the tuned model
+  description: null                # Optional description
+  epoch_count: 3                   # Number of training epochs
+  learning_rate_multiplier: 1.0    # Learning rate multiplier
+  adapter_size: null               # LoRA adapter size (e.g., ADAPTER_SIZE_FOUR)
+
+# ── Monitoring ────────────────────────────────────────────────────
+monitoring:
+  poll_interval: 30                # Seconds between status checks
+  timeout: null                    # Max wait time in seconds (null = unlimited)
+
+# ── Inference ─────────────────────────────────────────────────────
+inference:
+  temperature: null                # Sampling temperature (0.0 - 2.0)
+  max_output_tokens: null          # Maximum output tokens
+  top_p: null                      # Nucleus sampling
+  top_k: null                      # Top-k sampling

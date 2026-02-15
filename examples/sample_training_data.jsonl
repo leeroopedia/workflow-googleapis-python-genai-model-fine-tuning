@@ -1,0 +1,10 @@
+{"text_input": "Classify the sentiment: I absolutely love this product!", "output": "positive"}
+{"text_input": "Classify the sentiment: This is the worst experience ever.", "output": "negative"}
+{"text_input": "Classify the sentiment: The product works as expected.", "output": "neutral"}
+{"text_input": "Classify the sentiment: Amazing quality and fast shipping!", "output": "positive"}
+{"text_input": "Classify the sentiment: Terrible customer service, never again.", "output": "negative"}
+{"text_input": "Classify the sentiment: It's okay, nothing special.", "output": "neutral"}
+{"text_input": "Classify the sentiment: Best purchase I've made this year!", "output": "positive"}
+{"text_input": "Classify the sentiment: Broke after one day of use.", "output": "negative"}
+{"text_input": "Classify the sentiment: Adequate for the price point.", "output": "neutral"}
+{"text_input": "Classify the sentiment: Exceeded all my expectations!", "output": "positive"}
